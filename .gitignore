@@ -1,40 +1,57 @@
-# ======= Python 相关 =======
-# 字节码文件
+# ======= Python =======
 __pycache__/
 *.py[cod]
 *$py.class
 
-# 分发/打包相关
+# ======= 构建与打包 =======
 build/
 dist/
 *.egg-info/
+.eggs/
 *.egg
 
-# 虚拟环境 (非常重要！千万别把虚拟环境传到 Git 仓库)
+# ======= 虚拟环境 =======
+# 注意：uv.lock 是锁文件，应提交到 Git，不要忽略
 venv/
 env/
 ENV/
 .venv/
 
-# ======= IDE 相关 =======
-# PyCharm
+# ======= IDE 与编辑器 =======
 .idea/
-
-# VS Code
 .vscode/
+*.swp
+*.swo
+*~
 
 # ======= 环境变量与密钥 =======
-# 千万不要把密码、API Key 等敏感信息传到 Git 仓库
 .env
+.env.*
+!.env.example
+!.env.*.example
 local_settings.py
+.streamlit/secrets.toml
 
-# ======= 测试与覆盖率 =======
+# ======= 测试、检查与覆盖率 =======
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pyright/
 .coverage
+.coverage.*
+coverage.xml
 htmlcov/
 
-# ======= 操作系统杂项 =======
-# macOS
+# ======= Jupyter =======
+.ipynb_checkpoints/
+
+# ======= 日志与临时文件 =======
+*.log
+*.tmp
+*.temp
+*.bak
+
+# ======= 操作系统 =======
 .DS_Store
-# Windows
 Thumbs.db
+Desktop.ini
