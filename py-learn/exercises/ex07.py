@@ -7,11 +7,20 @@ import time
 
 class InsufficientFunds(Exception):
     """TODO: 让异常带上 need / have 两个结构化字段。"""
+    def __init__(self, need, have):
+        super().__init__(need, have)
+        self.need = need
+        self.have = have
 
 
 def withdraw(balance: float, amount: float) -> float:
     """余额不足时抛 InsufficientFunds，否则返回新余额。"""
-    raise NotImplementedError("TODO")
+    # raise NotImplementedError("TODO")
+    res = balance - amount
+    if res >= 0:
+        return res
+    raise InsufficientFunds(amount,balance)
+    
 
 
 class Timer:
@@ -20,10 +29,15 @@ class Timer:
     """
 
     def __enter__(self) -> Timer:
-        raise NotImplementedError("TODO")
+        # raise NotImplementedError("TODO")
+        self.start = time.perf_counter()
+        return self
 
     def __exit__(self, exc_type: object, exc: object, tb: object) -> bool:
-        raise NotImplementedError("TODO: 返回 False，别吞异常")
+        # raise NotImplementedError("TODO: 返回 False，别吞异常")
+        # print(f' 耗时 {(time.perf_counter() - self.start) * 1000: .3f} ms')
+        self.elapsed = time.perf_counter() - self.start
+        return False
 
 
 if __name__ == "__main__":

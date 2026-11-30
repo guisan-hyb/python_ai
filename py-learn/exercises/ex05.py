@@ -7,7 +7,10 @@ from collections.abc import Callable
 
 def make_multiplier(factor: int) -> Callable[[int], int]:
     """返回一个函数，把入参乘以 factor（闭包）。"""
-    raise NotImplementedError("TODO")
+    # raise NotImplementedError("TODO")
+    def f(n : int):
+        return n * factor
+    return f
 
 
 def retry(times: int) -> Callable[[Callable[[], str]], Callable[[], str]]:
@@ -15,7 +18,24 @@ def retry(times: int) -> Callable[[Callable[[], str]], Callable[[], str]]:
 
     提示：用 functools.wraps 保留原函数名。
     """
-    raise NotImplementedError("TODO: 用 functools.wraps 包装")
+    # raise NotImplementedError("TODO: 用 functools.wraps 包装")
+    def decorator(fun):
+        import functools
+        @functools.wraps(fun)
+        def wrapper():
+            last_error : Exception | None = None
+            for _ in range(times+1):
+                try:
+                    return fun()
+                except Exception as e:
+                    last_error = e
+            if last_error is None:
+                raise RuntimeError('不可能发生')
+            raise last_error
+        
+        return wrapper
+
+    return decorator
 
 
 if __name__ == "__main__":

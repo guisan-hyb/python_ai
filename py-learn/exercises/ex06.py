@@ -13,13 +13,17 @@ class Vector2D:
     y: float
 
     def __add__(self, other: Vector2D) -> Vector2D:
-        raise NotImplementedError("TODO: 逐分量相加，返回新的 Vector2D")
+        # raise NotImplementedError("TODO: 逐分量相加，返回新的 Vector2D")
+        return Vector2D(self.x+other.x, self.y+other.y)
 
     def __mul__(self, scalar: float) -> Vector2D:
-        raise NotImplementedError("TODO: 数乘")
+        # raise NotImplementedError("TODO: 数乘")
+        return Vector2D(self.x*scalar, self.y*scalar)
 
     def __abs__(self) -> float:
-        raise NotImplementedError("TODO: 返回模长")
+        # raise NotImplementedError("TODO: 返回模长")
+        import math
+        return math.sqrt(self.x*self.x+self.y*self.y)
 
 
 @dataclass(frozen=True)
