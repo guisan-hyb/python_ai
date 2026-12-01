@@ -106,8 +106,33 @@ def trimming_demo() -> None:
     print("如果裁剪后第一条是 tool，说明它对应的 assistant 被裁掉了，下一轮 API 会报错")
 
 
+def real_model() -> None:
+    """把 MockLLM 换成真模型：上层代码一行都不用改。"""
+    from agent.llm import OllamaLLM, default_llm, ollama_available
+
+    llm = default_llm()
+    print(f"当前使用：{type(llm).__name__}")
+    if not ollama_available():
+        print("Ollama 没起来，已回退 MockLLM。")
+        print("真跑：brew services start ollama && ollama pull qwen2.5:3b")
+        return
+
+    print("同一套 run_agent / run_conversation，只换了 LLM 实现：")
+    answer = run_agent("北京今天天气怎么样？", OllamaLLM())
+    print(f"  真实模型回答：{answer}")
+    print("\n注意它可能不调工具就直接编一个天气——这正说明工具调用的可靠性")
+    print("要靠 prompt、description 和校验一起保证，不是「接上模型就自动变聪明」。")
+
+
 def main() -> None:
-    for section in (show_tool_schemas, trace_messages, custom_tool, memory_demo, trimming_demo):
+    for section in (
+        show_tool_schemas,
+        trace_messages,
+        custom_tool,
+        memory_demo,
+        trimming_demo,
+        real_model,
+    ):
         print(f"\n== {section.__name__} ==")
         section()
 

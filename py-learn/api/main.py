@@ -5,11 +5,12 @@ from __future__ import annotations
 from fastapi import FastAPI
 from pydantic import BaseModel, Field
 
-from agent.llm import MockLLM
+from agent.llm import default_llm
 from agent.loop import run_agent
 
 app = FastAPI(title="py-learn API", version="0.1.0")
-llm = MockLLM()
+# 优先本机 Ollama（qwen2.5:3b），不可用则自动回退 MockLLM
+llm = default_llm()
 
 
 class ChatRequest(BaseModel):

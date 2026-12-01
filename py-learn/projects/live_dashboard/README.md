@@ -6,7 +6,7 @@
 ## 启动
 
 ```bash
-cd ~/code/py/py-learn
+cd ~/py/py-learn
 
 # 看板
 uv run streamlit run projects/live_dashboard/app.py

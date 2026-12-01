@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
+import re
 from collections import Counter
 from pathlib import Path
-import re
+
 
 def word_freq(text: str, top: int) -> list[tuple[str, int]]:
     """按出现次数从高到低返回前 top 个 (单词, 次数)，单词统一小写。"""

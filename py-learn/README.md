@@ -1,7 +1,7 @@
 # py-learn
 
-给有 C++ 基础的 Python 全栈 + AI Agent 学习工程：18 课讲义、12 组练习（含 5–12 参考答案）、
-一个把全栈链路串起来的综合项目。
+给有 C++ 基础的 Python 全栈 + AI Agent 学习工程：21 课讲义、16 组练习（含 5–14 参考答案）、
+一个把全栈链路串起来的综合项目，以及一套能在本机跑通的 Ollama Agent 链路。
 
 ## 环境要求
 
@@ -41,9 +41,9 @@
 
 ```
 py-learn/
-├── lessons/            18 课正文 + 课程表 README
-├── exercises/          12 组练习（自带断言，跑通即过关）
-├── solutions/          练习 05–12 参考答案
+├── lessons/            21 课正文 + 课程表 README
+├── exercises/          16 组练习（自带断言，跑通即过关）
+├── solutions/          练习 05–14 参考答案
 ├── projects/
 │   └── live_dashboard/ 综合项目：看板 + Agent 问答 + API + Dockerfile
 ├── agent/              LLM 抽象 / 工具注册 / ReAct 循环 / 会话记忆
@@ -57,14 +57,14 @@ py-learn/
 ## 快速开始
 
 ```bash
-cd ~/code/py/py-learn
+cd ~/py/py-learn
 uv sync                                     # 建 .venv，按 uv.lock 装依赖
 uv run python lessons/01_variables_types.py # 跑第一课
 uv run pytest -q                            # 工程测试
 uv run ruff check .                         # 静态检查
 ```
 
-VSCode 打开 `~/code/py/py-learn`：先点左下角 `Restricted Mode` 信任文件夹，
+VSCode 打开 `~/py/py-learn`：先点左下角 `Restricted Mode` 信任文件夹，
 再用 `Cmd+Shift+P → Python: Select Interpreter` 选 `./.venv/bin/python`。
 
 ## 每天怎么用
@@ -86,10 +86,11 @@ VSCode 打开 `~/code/py/py-learn`：先点左下角 `Restricted Mode` 信任文
 ## 学习路径
 
 1. `lessons/01` – `lessons/12`：语言基础，每课配 `exercises/exNN.py`
-2. `lessons/13` – `lessons/14`：Agent 原理（工具调用、记忆、错误恢复）
-3. `lessons/15` – `lessons/17`：数据、图表、网络
-4. `lessons/18`：部署与交付
-5. `projects/live_dashboard`：把上面全部串一遍
+2. `lessons/12b` – `lessons/12d`：模型层、工具协议、依赖地图（进入 Agent 前的地基）
+3. `lessons/13` – `lessons/14`：Agent 原理（工具调用、记忆、错误恢复）
+4. `lessons/15` – `lessons/17`：数据、图表、网络
+5. `lessons/18`：部署与交付
+6. `projects/live_dashboard`：把上面全部串一遍
 
 课程表和每课要点见 [lessons/README.md](lessons/README.md)。
 
@@ -118,6 +119,19 @@ uv sync                     # 按 uv.lock 还原依赖
 
 ## 接真实模型
 
+默认走本机 Ollama，不需要 API Key：
+
+```bash
+brew services start ollama
+ollama pull qwen2.5:3b
+uv run python lessons/12b_llm_basics.py
+```
+
+`agent.llm.default_llm()` 会自动探测 Ollama，不可用时回退 `MockLLM`；
+想强制用假模型设 `PY_LEARN_LLM=mock`。
+
+要接云端，替换实现类即可：
+
 ```python
 from agent.llm import OpenAICompatibleLLM
 
@@ -133,9 +147,10 @@ llm = OpenAICompatibleLLM(
 
 ## 当前验证状态
 
-- `ruff check .` 通过，`ruff format --check .` 全部已格式化
-- `pytest` 通过（含 `tests/test_dashboard.py`）
-- `lessons/00` – `lessons/18` 逐个执行通过
-- `solutions/sol05` – `sol12` 断言全部通过
+- `ruff check .` 通过
+- `ruff format` 对 lessons / solutions / agent / api 通过；`exercises/ex05`–`ex12` 是你手写的，未统一格式
+- `pytest tests` 12 项通过；`solutions/sol05`–`sol14` 显式运行 48 项通过
+- `lessons/00` – `lessons/18`（含 12b/12c/12d）逐个执行通过
+- 本机 Ollama `qwen2.5:3b` 实测：单轮问答、流式、工具调用往返、`OllamaLLM` + ReAct 循环均正常
 - Streamlit 看板返回 200；FastAPI `/health` `/overview` `/gadgets` `/chat` 实测正常
 - Docker 未验证（本机无 Docker）

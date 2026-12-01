@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import uuid
 from dataclasses import dataclass, field
@@ -123,3 +124,99 @@ class OpenAICompatibleLLM:
             for call in choice.get("tool_calls") or []
         )
         return Reply(content=choice.get("content") or "", tool_calls=calls)
+
+
+OLLAMA_BASE_URL = os.environ.get("OLLAMA_BASE_URL", "http://127.0.0.1:11434")
+OLLAMA_MODEL = "qwen2.5:3b"
+
+
+class OllamaLLM:
+    """本地 Ollama 接入，默认 qwen2.5:3b。
+
+    和 OpenAICompatibleLLM 的区别只在协议细节：
+    - 路径是 /api/chat，不是 /chat/completions
+    - arguments 已经是 dict，不需要二次 json.loads
+    - 没有 api_key
+
+    用法：
+        llm = OllamaLLM()                       # 默认模型
+        llm = OllamaLLM(model="qwen2.5:7b")
+    """
+
+    # 回填历史时 arguments 必须是对象；OpenAI 那边要求 JSON 字符串。
+    # agent/loop.py 会读这个标记来决定怎么序列化。
+    arguments_as_object = True
+
+    def __init__(
+        self,
+        model: str = OLLAMA_MODEL,
+        base_url: str = OLLAMA_BASE_URL,
+        temperature: float = 0.2,
+        num_predict: int = 512,
+    ) -> None:
+        self.model = model
+        self.base_url = base_url.rstrip("/")
+        self.temperature = temperature
+        self.num_predict = num_predict
+
+    def chat(
+        self,
+        messages: list[dict[str, Any]],
+        tools: list[dict[str, Any]] | None = None,
+    ) -> Reply:
+        import httpx
+
+        payload: dict[str, Any] = {
+            "model": self.model,
+            "messages": messages,
+            "stream": False,
+            "options": {"temperature": self.temperature, "num_predict": self.num_predict},
+        }
+        if tools:
+            payload["tools"] = tools
+
+        response = httpx.post(f"{self.base_url}/api/chat", json=payload, timeout=120)
+        response.raise_for_status()
+        message = response.json()["message"]
+
+        calls: list[ToolCall] = []
+        for raw in message.get("tool_calls") or []:
+            function = raw.get("function") or {}
+            arguments = function.get("arguments") or {}
+            if isinstance(arguments, str):
+                try:
+                    arguments = json.loads(arguments)
+                except json.JSONDecodeError:
+                    arguments = {}
+            calls.append(
+                ToolCall(
+                    name=function.get("name", ""),
+                    arguments=arguments if isinstance(arguments, dict) else {},
+                    id=raw.get("id") or f"call_{uuid.uuid4().hex[:8]}",
+                )
+            )
+        return Reply(content=message.get("content") or "", tool_calls=tuple(calls))
+
+
+def ollama_available(base_url: str = OLLAMA_BASE_URL, timeout: float = 1.0) -> bool:
+    """Ollama 是否在跑。失败一律当作不可用，不抛异常。"""
+    import httpx
+
+    try:
+        return httpx.get(f"{base_url}/api/tags", timeout=timeout).status_code == 200
+    except httpx.HTTPError:
+        return False
+
+
+def default_llm() -> LLM:
+    """优先本地 Ollama，不可用就回退 MockLLM。
+
+    强制回退：PY_LEARN_LLM=mock
+    """
+    import os
+
+    if os.environ.get("PY_LEARN_LLM", "").lower() == "mock":
+        return MockLLM()
+    if ollama_available():
+        return OllamaLLM()
+    return MockLLM()

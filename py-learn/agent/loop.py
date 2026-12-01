@@ -22,6 +22,29 @@ SYSTEM_PROMPT = (
 )
 
 
+def _tool_call_payload(llm: LLM, calls: tuple[Any, ...] | list[Any]) -> list[dict[str, Any]]:
+    """把 ToolCall 序列化成历史消息里的 tool_calls。
+
+    两套协议在这里分叉：
+    - OpenAI：arguments 必须是 JSON 字符串
+    - Ollama：arguments 必须是对象，传字符串直接 400
+    """
+    as_object = getattr(llm, "arguments_as_object", False)
+    return [
+        {
+            "id": call.id,
+            "type": "function",
+            "function": {
+                "name": call.name,
+                "arguments": call.arguments
+                if as_object
+                else json.dumps(call.arguments, ensure_ascii=False),
+            },
+        }
+        for call in calls
+    ]
+
+
 def run_conversation(
     messages: list[dict[str, Any]],
     llm: LLM,
@@ -48,17 +71,7 @@ def run_conversation(
             {
                 "role": "assistant",
                 "content": reply.content,
-                "tool_calls": [
-                    {
-                        "id": call.id,
-                        "type": "function",
-                        "function": {
-                            "name": call.name,
-                            "arguments": json.dumps(call.arguments, ensure_ascii=False),
-                        },
-                    }
-                    for call in reply.tool_calls
-                ],
+                "tool_calls": _tool_call_payload(llm, reply.tool_calls),
             }
         )
         for call in reply.tool_calls:
