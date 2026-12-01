@@ -11,12 +11,19 @@ import pytest
 
 def clamp(value: int, low: int, high: int) -> int:
     """把 value 限制在 [low, high] 区间内。low > high 时抛 ValueError。"""
-    raise NotImplementedError("TODO")
+    # raise NotImplementedError("TODO")
+    if low > high:
+        raise ValueError('low 不能大于 high')
+    return max(low,min(value,max))
 
 
 def parse_int(text: str, default: int = 0) -> int:
     """解析失败返回 default，不抛异常。"""
-    raise NotImplementedError("TODO")
+    # raise NotImplementedError("TODO")
+    try:
+        return int(text)
+    except ValueError:
+        return default
 
 
 @pytest.mark.parametrize(

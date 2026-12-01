@@ -8,12 +8,20 @@ def load(name: str) -> object | None:
 
     提示：importlib.import_module + try/except ImportError。
     """
-    raise NotImplementedError("TODO: importlib.import_module + try/except ImportError")
+    # raise NotImplementedError("TODO: importlib.import_module + try/except ImportError")
+    try:
+        import importlib
+        return importlib.import_module(name)
+    except ImportError:
+        return None
 
 
 def callable_names(module: object) -> list[str]:
     """返回模块里所有公开的可调用对象名（不含下划线开头）。"""
-    raise NotImplementedError("TODO: dir() + getattr + callable")
+    # raise NotImplementedError("TODO: dir() + getattr + callable")
+    return [
+        name for name in dir(module) if not name.startswith("_") and callable(getattr(module, name))
+    ]
 
 
 if __name__ == "__main__":

@@ -8,7 +8,8 @@ import time
 
 async def wait_and_return(delay: float) -> float:
     """异步等待 delay 秒后返回 delay。"""
-    raise NotImplementedError("TODO: asyncio.sleep")
+    # raise NotImplementedError("TODO: asyncio.sleep")
+    await asyncio.sleep(delay)
 
 
 async def fetch_all(delays: list[float]) -> list[float]:
