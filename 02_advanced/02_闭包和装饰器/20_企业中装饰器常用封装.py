@@ -51,11 +51,13 @@ class LogDecorator(object):
         print('类装饰器: 函数开始执行')
         result = self.func(*args, **kwds)
         print('类装饰器: 函数执行结束')
+        print(result)
         return result
 
 @LogDecorator
 def add(a,b):
     print('业务代码运行')
+    return a+b
 
 add(3,5)
 
