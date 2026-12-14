@@ -3,28 +3,30 @@
 给有 C++ 基础的 Python 全栈 + AI Agent 学习工程：21 课讲义、16 组练习（含 5–14 参考答案）、
 一个把全栈链路串起来的综合项目，以及一套能在本机跑通的 Ollama Agent 链路。
 
+`py-learn/` 是仓库根目录 `python_ai` 的 uv workspace 成员：本目录保留依赖与测试/打包配置，整个仓库共用根目录的 `uv.lock` 和 `.venv`。
+
 ## 环境要求
 
 | 项目 | 说明 |
 | --- | --- |
 | 系统 | macOS（本机 arm64，Apple Silicon） |
-| Python | 3.13.18，由 `uv` 管理，不依赖系统 Python |
-| 包管理 | `uv` 0.13+（替代 pip/venv/conda，一条命令建环境） |
+| Python | 3.13，由 `uv` 管理，不依赖系统 Python |
+| 包管理 | `uv` 0.13+；与仓库其他目录共用根目录 `.venv` 和 `uv.lock` |
 | 编辑器 | VSCode + Python / Pylance / Debugpy / Jupyter / Ruff 扩展 |
 | 不需要 | Anaconda（商用授权有坑、体积大）；Docker 仅第 18 课可选 |
 
 ## 依赖清单
 
-运行时依赖（`pyproject.toml` 里声明，`uv.lock` 锁定精确版本）：
+运行时依赖（本目录 `pyproject.toml` 里声明，根目录 `uv.lock` 锁定精确版本）：
 
 | 包 | 当前版本 | 用来做什么 | 哪一课用到 |
 | --- | --- | --- | --- |
-| `fastapi` | 0.165.0 | 写 HTTP 接口，自带 `/docs` 调试页 | 14、18、综合项目 |
-| `uvicorn` | 0.54.0 | 跑 FastAPI 的 ASGI 服务器 | 14、18、综合项目 |
+| `fastapi` | 0.168.0 | 写 HTTP 接口，自带 `/docs` 调试页 | 14、18、综合项目 |
+| `uvicorn` | 0.57.0 | 跑 FastAPI 的 ASGI 服务器 | 14、18、综合项目 |
 | `pydantic` | 2.14.4 | 请求体校验与类型转换 | 14、18、综合项目 |
-| `streamlit` | 1.67.0 | 几十行代码做出可交互页面 | 综合项目 |
-| `httpx` | 0.28.1 | 同步/异步 HTTP 客户端 | 17、18、接真实模型 |
-| `pandas` | 3.1.1 | 表格数据处理与聚合 | 15、16、综合项目 |
+| `streamlit` | 1.68.0 | 几十行代码做出可交互页面 | 综合项目 |
+| `httpx` | 0.29.0 | 同步/异步 HTTP 客户端 | 17、18、接真实模型 |
+| `pandas` | 3.1.2 | 表格数据处理与聚合 | 15、16、综合项目 |
 | `matplotlib` | 3.11.2 | 画图并保存 PNG | 16、综合项目 |
 
 开发依赖（`uv add --dev`）：
@@ -32,7 +34,7 @@
 | 包 | 当前版本 | 用途 |
 | --- | --- | --- |
 | `pytest` | 9.2.0 | 运行 `tests/` 与 `solutions/sol12.py` |
-| `ruff` | 0.17.6 | 格式化 + 静态检查，保存即格式化 |
+| `ruff` | 0.17.7 | 格式化 + 静态检查，保存即格式化 |
 | `ipykernel` / `ipython` | 7.4.0 / 9.19.1 | Jupyter 内核与交互式终端 |
 
 间接依赖里 `numpy`、`pyarrow` 是 pandas/streamlit 带进来的，不用手动管。
@@ -57,15 +59,16 @@ py-learn/
 ## 快速开始
 
 ```bash
-cd ~/py/py-learn
-uv sync                                     # 建 .venv，按 uv.lock 装依赖
+cd ~/py/python_ai
+uv sync --all-packages                      # 在仓库根目录建 .venv，按 uv.lock 装整个 workspace 依赖
+cd py-learn
 uv run python lessons/01_variables_types.py # 跑第一课
 uv run pytest -q                            # 工程测试
 uv run ruff check .                         # 静态检查
 ```
 
-VSCode 打开 `~/py/py-learn`：先点左下角 `Restricted Mode` 信任文件夹，
-再用 `Cmd+Shift+P → Python: Select Interpreter` 选 `./.venv/bin/python`。
+用 VSCode 打开仓库根目录 `~/py/python_ai` 时，选择 `.venv/bin/python`（Windows 为 `.venv\Scripts\python.exe`）。
+如果只打开 `py-learn/`，同样先信任文件夹，再选择上层的 `../.venv/bin/python`，不要为本目录另建 `.venv`。
 
 ## 每天怎么用
 
@@ -99,12 +102,13 @@ VSCode 打开 `~/py/py-learn`：先点左下角 `Restricted Mode` 信任文件�
 换机器或想清空重来时：
 
 ```bash
+cd ~/py/python_ai
 uv python install 3.13      # 若新机器没有 3.13
-uv venv --clear .venv       # 重建虚拟环境
-uv sync                     # 按 uv.lock 还原依赖
+uv venv --clear .venv       # 重建整个 workspace 共用的根虚拟环境
+uv sync --all-packages      # 按根目录 uv.lock 还原整个 workspace 依赖
 ```
 
-`uv.lock` 要入库，这样别人（或 CI）装到的版本和你完全一致。
+根目录 `uv.lock` 要入库，这样别人（或 CI）装到的版本和你完全一致。
 
 ## 常见问题
 

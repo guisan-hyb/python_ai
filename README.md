@@ -1,20 +1,37 @@
 # python_ai
 
-Python 学习仓库，分两块内容：
+Python 学习仓库，主要内容：
 
 | 目录 | 内容 |
 | --- | --- |
 | `01_base/` | Python 基础语法练习，按主题分章节（变量与逻辑控制、文件、……） |
+| `02_advanced/` | 面向对象、闭包与装饰器、多进程、多线程、协程、网络编程等进阶练习 |
 | `py-learn/` | 系统的 Python 全栈 + AI Agent 学习工程：18 课讲义、12 组练习与参考答案、综合看板项目、FastAPI 服务与测试 |
+
+## uv 使用文档
+
+依赖管理、Python 版本、虚拟环境、镜像配置和故障排查见 [docs/uv-guide.md](docs/uv-guide.md)。
+
+整个 `python_ai` 是一个 uv workspace，共用根目录的 `pyproject.toml`、`uv.lock` 和 `.venv`；`py-learn/` 是其中的 workspace 成员，保留自己的包配置与依赖声明。日常在根目录使用 `uv sync --all-packages` 和 `uv run`，不需要手动激活 `.venv`。
 
 ## 快速开始
 
+在仓库根目录执行：
+
+```bash
+uv sync --all-packages           # 按根目录 uv.lock 重建整个工作区环境
+uv run python py-learn/lessons/01_variables_types.py
+```
+
+进入学习工程后执行测试和检查：
+
 ```bash
 cd py-learn
-uv sync                          # 按 uv.lock 重建环境，不要提交 .venv
-uv run python lessons/01_variables_types.py
 uv run pytest -q                 # 跑测试
+uv run ruff check .              # 静态检查
 ```
+
+需要严格校验锁文件、排查环境问题或切换到新机器时，先读 [uv 使用指南](docs/uv-guide.md)。
 
 ## 多机协作约定
 
@@ -22,14 +39,15 @@ uv run pytest -q                 # 跑测试
 日常只需「先拉后推」：
 
 ```bash
-git pull --rebase     # 本仓库已配置 pull.rebase=true
+git pull --rebase     # 先 rebase 拉取
 git add -A && git commit -m "..."
 git push
 ```
 
 不同目录的改动由 Git 自动三方合并，一般不会冲突。真正需要留意的只有这几处：
 
-- `py-learn/uv.lock`、`py-learn/pyproject.toml` —— 依赖变更建议只在一台机器上做，另一台 `pull` 后 `uv sync`
+- 根目录 `pyproject.toml`、`uv.lock` —— 整个 workspace 共用依赖与锁文件，依赖变更建议只在一台机器上做，另一台 `pull` 后执行 `uv sync --all-packages`
+- `py-learn/pyproject.toml` —— `py-learn` 成员自己的依赖声明；修改后同样会更新根目录的 `uv.lock`
 - `py-learn/README.md`、本文件 —— 两边同时改同一段才会冲突
 - 同一课练习文件 —— 别在两台机器上同时改同一个文件
 
