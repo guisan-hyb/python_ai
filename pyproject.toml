@@ -9,6 +9,7 @@ dependencies = [
     "cryptography>=51.0.1",
     "dbutils>=3.2.0",
     "ollama>=0.6.5",
+    "pymongo>=4.20.3",
     "pymysql>=1.2.4",
     "redis>=8.2.1",
     "requests>=2.34.2",
