@@ -6,11 +6,13 @@ Python 学习仓库，主要内容：
 | --- | --- |
 | `01_base/` | Python 基础语法练习，按主题分章节（变量与逻辑控制、文件、……） |
 | `02_advanced/` | 面向对象、闭包与装饰器、多进程、多线程、协程、网络编程等进阶练习 |
+| `03_web/` | FastAPI 后端学习：路由、参数、Pydantic、依赖注入、数据库、JWT、测试与部署 |
 | `py-learn/` | 系统的 Python 全栈 + AI Agent 学习工程：18 课讲义、12 组练习与参考答案、综合看板项目、FastAPI 服务与测试 |
 
-## uv 使用文档
+## 文档索引
 
-依赖管理、Python 版本、虚拟环境、镜像配置和故障排查见 [docs/uv-guide.md](docs/uv-guide.md)。
+- [uv 使用指南](docs/uv-guide.md)：依赖管理、Python 版本、虚拟环境、镜像配置与故障排查。
+- [FastAPI 全景入门](docs/fastapi-guide.md)：从 HTTP 基础到数据库、鉴权、测试与部署。
 
 整个 `python_ai` 是一个 uv workspace，共用根目录的 `pyproject.toml`、`uv.lock` 和 `.venv`；`py-learn/` 是其中的 workspace 成员，保留自己的包配置与依赖声明。日常在根目录使用 `uv sync --all-packages` 和 `uv run`，不需要手动激活 `.venv`。
 

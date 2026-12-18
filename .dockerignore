@@ -1,0 +1,13 @@
+.git
+.venv
+.venv-course
+__pycache__
+*.py[cod]
+*.db
+*.sqlite3
+.pytest_cache
+.ruff_cache
+docs
+01_base
+02_advanced
+py-learn

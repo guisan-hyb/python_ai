@@ -51,6 +51,10 @@ htmlcov/
 *.temp
 *.bak
 
+# ======= 本地数据库文件 =======
+*.db
+*.sqlite3
+
 # ======= 操作系统 =======
 .DS_Store
 Thumbs.db
