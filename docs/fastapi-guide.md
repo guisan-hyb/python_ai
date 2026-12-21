@@ -2,6 +2,7 @@
 
 > 环境：Python 3.13.18、FastAPI 0.168.0、Starlette 1.10.0、Pydantic 2.14.4、SQLAlchemy 2.1.10、Uvicorn 0.57.0、pytest 9.2.0，核对日期 2026-12-17。
 > 配套代码：[03_web/01_FastAPI入门](../03_web/01_FastAPI入门)。文中所有命令输出均在本机实测，16 个 pytest 用例全部通过。
+> 小步练习：[exercises](../03_web/01_FastAPI入门/exercises)。觉得文档跨度大时，先按 01~10 逐个做完再回看正文。
 > 依赖：`fastapi[standard]`、`sqlalchemy`、`alembic`、`pyjwt`、`pwdlib[argon2]`、`pytest`（dev）。
 
 ## 30 秒速览
@@ -2000,6 +2001,16 @@ Uvicorn 收到 `SIGTERM` 会停止接收新请求，等待进行中的请求结�
 | Alembic 检测不到模型 | `target_metadata` 没导入 Base | 在 `env.py` 导入模型 |
 
 ## 18. 学习路线与命令速查
+
+### 18.0 先做小步练习
+
+如果直接读文档觉得跨度大，先做 [配套练习](../03_web/01_FastAPI入门/exercises)。每个练习只新增一个知识点，模板文件里有 `TODO` 和自检命令，写完后运行：
+
+```bash
+uv run python "03_web/01_FastAPI入门/exercises/01_第一个路由_template.py"
+```
+
+看到 `练习 01 通过` 再进入下一个。10 个练习覆盖路由、参数、模型、错误、依赖、路由分组和异步，不涉及数据库。
 
 ### 18.1 建议顺序
 
