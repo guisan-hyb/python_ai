@@ -1,0 +1,166 @@
+/* =========================================================
+   全局设计系统：企业级图书馆管理
+   主题：深蓝商务风 + 金色点缀
+   ========================================================= */
+:root {
+  /* 品牌色 */
+  --brand-primary: #2563eb;
+  --brand-primary-dark: #1e40af;
+  --brand-primary-light: #3b82f6;
+  --brand-gold: #d4a11e;
+  --brand-gold-light: #f5c542;
+
+  /* 侧边栏 */
+  --sidebar-bg: linear-gradient(180deg, #0b1a33 0%, #101f3f 55%, #14264d 100%);
+  --sidebar-width: 232px;
+  --sidebar-text: #a7b8d4;
+  --sidebar-text-active: #ffffff;
+  --sidebar-item-hover: rgba(255, 255, 255, 0.06);
+
+  /* 内容区 */
+  --content-bg: #f4f7fc;
+  --card-radius: 12px;
+  --card-shadow: 0 4px 20px rgba(23, 43, 77, 0.06);
+  --card-shadow-hover: 0 8px 28px rgba(23, 43, 77, 0.12);
+
+  /* Element Plus 主题覆盖 */
+  --el-color-primary: #2563eb;
+  --el-color-primary-light-3: #6b9cf7;
+  --el-color-primary-light-5: #a3c1fa;
+  --el-color-primary-light-7: #c9dafc;
+  --el-color-primary-light-8: #dce7fd;
+  --el-color-primary-light-9: #eef3fe;
+  --el-color-primary-dark-2: #1e4fd6;
+  --el-border-radius-base: 6px;
+  --el-font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--el-font-family);
+  color: #1f2d3d;
+  background: var(--content-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(37, 99, 235, 0.35);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(37, 99, 235, 0.55);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 页面容器 */
+.page-container {
+  padding: 20px 24px 8px;
+}
+
+/* 卡片通用样式 */
+.glass-card {
+  background: #ffffff;
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  transition: box-shadow 0.25s ease;
+}
+.glass-card:hover {
+  box-shadow: var(--card-shadow-hover);
+}
+
+/* 页面标题条 */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.page-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #16233c;
+}
+.page-title .title-bar {
+  width: 4px;
+  height: 22px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--brand-primary), var(--brand-gold));
+}
+
+/* 表格美化 */
+.el-table {
+  --el-table-header-bg-color: #f2f6fc;
+  --el-table-header-text-color: #44546f;
+  --el-table-border-color: #eef1f6;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.el-table th.el-table__cell {
+  font-weight: 600;
+}
+.el-table .el-table__row:hover > td.el-table__cell {
+  background: #f4f8ff;
+}
+
+/* 分页间距 */
+.table-pagination {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+/* 工具条 */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+/* 弹窗标题 */
+.dialog-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 17px;
+  font-weight: 600;
+  color: #16233c;
+}
+
+/* 路由过渡 */
+.fade-slide-enter-active {
+  transition: all 0.28s ease;
+}
+.fade-slide-leave-active {
+  transition: all 0.15s ease;
+}
+.fade-slide-enter-from {
+  opacity: 0;
+  transform: translateY(14px);
+}
+.fade-slide-leave-to {
+  opacity: 0;
+  transform: translateY(-8px);
+}
